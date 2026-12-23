@@ -1,0 +1,32 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:gravity="center_horizontal"
+    android:background="#080808" android:padding="24dp"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView android:text="J.A.R.V.I.S." android:textColor="#FF3030"
+        android:textSize="32sp" android:textStyle="bold"
+        android:layout_marginTop="36dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <TextView android:text="PERSONAL AI OPERATING ASSISTANT" android:textColor="#999999"
+        android:textSize="11sp" android:layout_marginTop="8dp"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <TextView android:id="@+id/status" android:text="SYSTEM STANDBY"
+        android:textColor="#FF5555" android:textSize="14sp"
+        android:layout_marginTop="48dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <TextView android:id="@+id/core" android:text="◉" android:textColor="#FF3030"
+        android:textSize="100sp" android:layout_marginTop="22dp"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <Button android:id="@+id/listen" android:text="TAP TO SPEAK"
+        android:textColor="#FFFFFF" android:backgroundTint="#B71C1C"
+        android:layout_marginTop="30dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <TextView android:id="@+id/heard" android:text="Your command will appear here."
+        android:textColor="#EEEEEE" android:textSize="16sp"
+        android:gravity="center" android:layout_marginTop="24dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <TextView android:id="@+id/reply" android:text="JARVIS is ready."
+        android:textColor="#AAAAAA" android:textSize="14sp"
+        android:gravity="center" android:layout_marginTop="16dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <TextView android:text="No action is taken without a recognized command."
+        android:textColor="#777777" android:textSize="11sp"
+        android:gravity="center" android:layout_marginTop="32dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>
