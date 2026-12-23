@@ -1,0 +1,8 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JARVIS AI</string>
+    <string name="app_description">Your Personal AI Assistant</string>
+    <string name="start_listening">START LISTENING</string>
+    <string name="stop_listening">STOP LISTENING</string>
+</resources>
