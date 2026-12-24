@@ -49,8 +49,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
     private fun checkPermissionAndListen() {
         if (ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.RECORD_AUDIO
+                this, Manifest.permission.RECORD_AUDIO
             ) != PackageManager.PERMISSION_GRANTED
         ) {
             ActivityCompat.requestPermissions(
@@ -105,13 +104,26 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 tvResponse.text = "You said:\n$command"
                 handleCommand(command)
             }
+
+            tvStatus.text = "SYSTEM ONLINE"
         }
     }
 
     private fun handleCommand(command: String) {
         when {
+            command.contains("instagram") -> {
+                openApp("com.instagram.android", "Instagram")
+            }
+
+            command.contains("whatsapp") -> {
+                openApp("com.whatsapp", "WhatsApp")
+            }
+
+            command.contains("facebook") -> {
+                openApp("com.facebook.katana", "Facebook")
+            }
+
             command.contains("youtube") -> {
-                speak("Opening YouTube")
                 openAppOrWebsite(
                     "com.google.android.youtube",
                     "https://www.youtube.com"
@@ -122,12 +134,18 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 val query = command
                     .replace("search", "")
                     .replace("google", "")
+                    .replace("open", "")
                     .trim()
 
-                speak("Searching Google")
-                openUrl(
-                    "https://www.google.com/search?q=${Uri.encode(query)}"
-                )
+                if (query.isBlank()) {
+                    speak("Opening Google")
+                    openUrl("https://www.google.com")
+                } else {
+                    speak("Searching Google")
+                    openUrl(
+                        "https://www.google.com/search?q=${Uri.encode(query)}"
+                    )
+                }
             }
 
             command.contains("camera") -> {
@@ -140,11 +158,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
                 if (number.isNotBlank()) {
                     speak("Opening phone dialer")
-                    val intent = Intent(
-                        Intent.ACTION_DIAL,
-                        Uri.parse("tel:$number")
+                    openIntent(
+                        Intent(Intent.ACTION_DIAL, Uri.parse("tel:$number"))
                     )
-                    openIntent(intent)
                 } else {
                     speak("Please say the phone number.")
                 }
@@ -172,6 +188,17 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             else -> {
                 speak("I did not understand that command.")
             }
+        }
+    }
+
+    private fun openApp(packageName: String, appName: String) {
+        val launchIntent = packageManager.getLaunchIntentForPackage(packageName)
+
+        if (launchIntent != null) {
+            speak("Opening $appName")
+            openIntent(launchIntent)
+        } else {
+            speak("$appName is not installed on this phone.")
         }
     }
 
@@ -203,7 +230,12 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
     private fun speak(message: String) {
         tvResponse.text = message
-        tts.speak(message, TextToSpeech.QUEUE_FLUSH, null, "JARVIS_RESPONSE")
+        tts.speak(
+            message,
+            TextToSpeech.QUEUE_FLUSH,
+            null,
+            "JARVIS_RESPONSE"
+        )
     }
 
     override fun onDestroy() {
